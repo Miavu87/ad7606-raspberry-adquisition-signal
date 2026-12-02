@@ -1,5 +1,7 @@
 # Adquisión de señales eléctricas mediante Raspberry, chip AD7606 y placa de adaptación
 
+🇬🇧 [Read in English](README.md)
+
 ![Software](https://img.shields.io/badge/software-GPL--3.0-blue)
 ![Hardware](https://img.shields.io/badge/hardware-CERN--OHL--S--2.0-green)
 
