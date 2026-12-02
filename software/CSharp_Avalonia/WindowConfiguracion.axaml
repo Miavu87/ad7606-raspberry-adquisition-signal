@@ -1,0 +1,150 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="Captura_Eventos_AD7606.WindowConfiguracion"
+        Title="Configuración" Height="850" Width="1448" Loaded="Window_Loaded" HorizontalAlignment="Left" VerticalAlignment="Top" MinWidth="1448" MinHeight="850"
+		WindowStartupLocation="CenterScreen"
+        Icon="/Assets/Images/icon_app.png" >
+
+
+    <Grid Margin="0,0,0,6">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="60" Margin="10,0,20,0" Grid.Column="0" Grid.ColumnSpan="5">
+            <TextBlock x:Name="TextBlock_Archivo" Text="Archivo de configuración: " HorizontalAlignment="Left" VerticalAlignment="Center" Height="20" Margin="0,0,20,0" />
+            <TextBox x:Name="TextBox_Archivo" ToolTip.Tip="Archivo de configuración seleccionado" 
+                 HorizontalAlignment="Left" VerticalAlignment="Center" Width="600" Height="20" Margin="0,0,20,0" MaxLines="1" FontSize="10"/>
+
+            <Button x:Name="Button_Abrir_Archivo" Content="Abrir Archivo" HorizontalAlignment="Left" VerticalAlignment="Center" Width="120" Height="40" Margin="0,0,20,0" Click="Abrir_Archivo_Click"/>
+            <Button x:Name="Button_Grabar_Archivo" Content="Guardar..." HorizontalAlignment="Left" VerticalAlignment="Center" Width="120" Height="40" Margin="0,0,20,0" Click="Guardar_Archivo_Click"/>
+        </StackPanel>
+
+
+        <TextBlock x:Name="TextBlock_titulo_aplicacion" Margin="10,64,0,0"  Text="CONFIGURACION DE LA APLICACIÓN" FontWeight="Bold" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Grid.ColumnSpan="2"/>
+        
+        <TextBlock x:Name="TextBlock_ruta_capturas" Margin="10,104,0,0"  Text="Ruta para las capturas:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="30" Margin="10,97,20,0" Grid.Column="1" Grid.ColumnSpan="5">
+            <TextBox x:Name="TextBox_ruta_capturas" ToolTip.Tip="Ruta para las capturas. Puede ser relativa. &#x0a;Formato (p.e.): capturas\" 
+                    Margin="0,0,20,0" VerticalAlignment="Center" Height="20" Grid.Column="1" HorizontalAlignment="Left" Width="850" Grid.ColumnSpan="3"/>
+            <Button x:Name="Button_Seleccionar_Directorio_Capturas" Content="..." HorizontalAlignment="Left" VerticalAlignment="Center" Width="40" Height="30" Margin="0,0,20,0" Click="Seleccionar_Directorio_Capturas_Click"/>
+        </StackPanel>
+        <TextBlock x:Name="TextBlock_uri" Margin="10,144,0,0"  Text="Uri (direccion dispositivo):" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <ComboBox x:Name="TextBox_uri" IsEditable="True" ToolTip.Tip="URI del dispositivo Ad7606. &#x0a;Formato (p.e.): 192.168.31.88" FontFamily="Courier New"
+                Margin="10,139,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+		<TextBlock x:Name="TextBlock_tipo_placa" Margin="10,144,0,0"  Text="Tipo de placa:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+		<ComboBox x:Name="TextBox_tipo_placa" IsEditable="True" ToolTip.Tip="Tipo de placa utilizada. &#x0a;Formato (p.e.): Versión 1" FontFamily="Courier New"
+                Margin="10,139,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left"  Width="364"/>
+
+		<TextBlock x:Name="TextBlock_tipo_medida" Margin="10,184,0,0"  Text="Tipo de Medida:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <ComboBox x:Name="TextBox_tipo_medida" IsEditable="True" ToolTip.Tip="Tipo de medida a efectuar (Continua o Eventos). &#x0a;Formato (p.e.): Continua" FontFamily="Courier New"
+                Margin="10,179,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_ComprimirCapturas" Margin="10,224,0,0"  Text="Comprimir las medidas:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <ComboBox x:Name="TextBox_ComprimirCapturas" IsEditable="True" ToolTip.Tip="Comprimir las medidas. &#x0a;Formato (p.e.): False" FontFamily="Courier New"
+                Margin="10,219,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_SegundosBuffer" Margin="10,264,0,0"  Text="Segundos en el buffer:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <TextBox x:Name="TextBox_SegundosBuffer" ToolTip.Tip="Número decimal para configuración de los segundos contenidos en cada muestreo (para mejora de rendimiento). &#x0a;Formato (p.e.): 0.5" FontFamily="Courier New"
+                Margin="10,259,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_titulo_medidas" Margin="10,304,0,0"  Text="CONFIGURACIÓN GENERAL DE LAS MEDIDAS" FontWeight="Bold" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Grid.ColumnSpan="2"/>
+
+        <TextBlock x:Name="TextBlock_Canales" Margin="10,344,0,0"  Text="Canales:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <TextBox x:Name="TextBox_Canales"  ToolTip.Tip="Array de los canales a medir. De 1 a 8. &#x0a;Formato (p.e.): [1, 2, 3, 4, 5]" FontFamily="Courier New"
+                 Margin="10,337,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_CanalesDiferenciales" Margin="0,344,0,0"  Text="Canales Diferenciales:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+        <TextBox x:Name="TextBox_CanalesDiferenciales" ToolTip.Tip="Array de los pares de canales diferenciales. Array vacio si no hubiera. &#x0a;Formato (p.e.): [[1,2], [3,4]]" FontFamily="Courier New"
+                 Margin="10,337,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_CanalesIntensidad" Margin="10,384,0,0"  Text="Canales Intensidad:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <TextBox x:Name="TextBox_CanalesIntensidad" ToolTip.Tip="Array con los canales que miden intensidad para aplicar la transformacion de intensidad. Array vacio si no hubiera. &#x0a;Formato (p.e.): [1, 2]" FontFamily="Courier New"
+                 Margin="10,377,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_OffsetCanales" Margin="0,384,0,0"  Text="Offset de los canales:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+        <TextBox x:Name="TextBox_OffsetCanales" ToolTip.Tip="Valores, para cada canal (en voltios V), que esta desplazada la medida. Por ejemplo en algún caso una entrada de 2,5 voltios corresponde a un cero. &#x0a;Formato (p.e.): [0.0, 0.0, 0.0, 0.0, 0.0, 2.568, 0.0, 0.0]" FontFamily="Courier New"
+                 Margin="10,377,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_Oversampling" Margin="10,424,0,0"  Text="Oversamplig:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <ComboBox x:Name="TextBox_Oversampling" IsEditable="True" ToolTip.Tip="Número entero para configuración de oversampling [1, 2, 4, 8, 16, 32, 64]. &#x0a;Formato (p.e.): 1" FontFamily="Courier New"
+                Margin="10,417,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+
+        <TextBlock x:Name="TextBlock_transformacionTensionIntensidad" Margin="10,464,0,0"  Text="Coef. transf. Intensidad a Tensión:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <TextBox x:Name="TextBox_transformacionTensionIntensidad" ToolTip.Tip="Numero flotante que representa el Coeficiente de transformacion, para cada canal, de I a V ==> V = k * I. &#x0a;Normalmente se figurará el valor de la resistencia de shunt. &#x0a;Formato (p.e.): [2.5, 2.5, 2.5, 2.5, 0, 0, 0, 0]" FontFamily="Courier New"
+                 Margin="10,457,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_transformacionTensionReal" Margin="0,464,0,0"  Text="Coef. transformacion V medida a real:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+        <TextBox x:Name="TextBox_transformacionTensionReal" ToolTip.Tip="Numero flotante que representa el Coeficiente de transformacion de la tension medida a la real: Real = k * Medida &#x0a;Depende de los conmutadores de la placa). &#x0a;Abrir ventana de ayuda aclaración de los valores a introducir.&#x0a;Formato (p.e.): [11.2127, 11.2127, 11.2127, 11.2127, 11.2127, 11.2127, 12.10526, 12.10526]" FontFamily="Courier New"
+                 Margin="10,457,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left"  Width="364"/>
+
+		<Button x:Name="Button_Ayuda_transformacionTensionReal" Content="..." ToolTip.Tip="Abrir ventana para ayuda en la configuración de este parámetro" FontFamily="Courier New"
+                 Margin="390,458,0,0" VerticalAlignment="Top" Grid.Column="3" Grid.ColumnSpan="2" HorizontalAlignment="Left"  Width="40" Height="30" Click="Ayuda_transformacionTensionReal_Click"/>
+
+		<TextBlock x:Name="TextBlock_CalcularRMS" Margin="10,504,0,0"  Text="Calcular RMS en estado de canales:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <TextBox x:Name="TextBox_CalcularRMS" ToolTip.Tip="Calcular el valor RMS (eficaz) en el estado de los canales. &#x0a;Formato (p.e.): [True, True, True, True, True, True, True, True]" FontFamily="Courier New"
+                Margin="10,497,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_ValoresConsiderarVariacion" Margin="0,504,0,0"  Text="Valores para considerar variación:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+        <TextBox x:Name="TextBox_ValoresConsiderarVariacion" ToolTip.Tip="Valores (en lo que mida el canal), para cada canal, para determinar la variación máxima para considerar que la señal no ha variado . &#x0a;Formato (p.e.): [0.30, 0.30, 0.30, 0.30, 20.0, 2.0, 1111.0, 1111.0]" FontFamily="Courier New"
+                Margin="10,497,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_titulo_eventos" Margin="10,544,0,0"  Text="CONFIGURACIÓN MEDIDAS POR EVENTOS" FontWeight="Bold" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Grid.ColumnSpan="2"/>
+
+        <TextBlock x:Name="TextBlock_UmbralesEventos" Margin="10,584,0,0"  Text="Umbrales para eventos:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Center" Width="211"/>
+        <TextBox x:Name="TextBox_UmbralesEventos" ToolTip.Tip="Valores, para cada canal (V ó A), que si se sobrepasan supone un evento. Array de 8 valores. En el caso de un par diferencial, el umbral basta con ser figurado en el primer canal del par. &#x0a;Formato (p.e.): [0.8, 0.0, 0.8, 0.0, 60.0, 15.0, 1111.0, 1111.0]" FontFamily="Courier New"
+                 Margin="10,577,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_TiempoCapturaEventos" Margin="0,584,0,0"  Text="Tiempo de captura antes de evento:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+        <TextBox x:Name="TextBox_TiempoCapturaEventos" ToolTip.Tip="Número entero de microsegundos de medidas almacenadas en la cola antes de ocurrir un evento (pre evento). &#x0a;Formato (p.e.): 5000000" FontFamily="Courier New"
+                 Margin="10,577,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_TiempoCapturaPostEventos" Margin="10,624,0,0"  Text="Tiempo de captura post evento:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <TextBox x:Name="TextBox_TiempoCapturaPostEventos" ToolTip.Tip="Número entero de microsegundos de medidas almacenadas en la cola despues de ocurrir un evento (post evento). &#x0a; Figurar un cero (0) para que se grabe mientras dure el evento (trigger). &#x0a;Formato (p.e.): 10000000" FontFamily="Courier New"
+                 Margin="10,617,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_GrabarEstadoCanales" Margin="0,624,0,0"  Text="Grabar el estado de los canales:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+        <ComboBox x:Name="TextBox_GrabarEstadoCanales" IsEditable="True" ToolTip.Tip="Grabar las variaciones en el estado de los canales (True o False). &#x0a;Formato (p.e.): True" FontFamily="Courier New"
+                Margin="10,617,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left"  Width="364" />
+
+        <TextBlock x:Name="TextBlock_titulo_continua" Margin="10,664,0,0"  Text="CONFIGURACIÓN DE MEDIDAS CONTINUAS" FontWeight="Bold" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Grid.ColumnSpan="2"/>
+
+        <TextBlock x:Name="TextBlock_GrabarVariaciones" Margin="10,704,0,0"  Text="Grabar variaciones de los canales:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <ComboBox x:Name="TextBox_GrabarVariaciones" IsEditable="True" ToolTip.Tip="Se indicará si grabar archivo de variaciones en el estado de los canales. &#x0a;Formato (p.e.): False" FontFamily="Courier New"
+         Margin="10,697,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left"  Width="364"/>
+
+        <TextBlock x:Name="TextBlock_MilisegundosEntreMedidas" Margin="0,704,0,0"  Text="Milisegundos entre medidas:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+        <TextBox x:Name="TextBox_MilisegundosEntreMedidas" ToolTip.Tip="Milisegundos entre la toma de medidas de los canales (entero).  &#x0a; No deberia ser menor de 100 para poder calcular el RMS de 50 Hz)&#x0a;Formato (p.e.): 500" FontFamily="Courier New"
+            Margin="10,697,0,0"  VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left"  Width="364"/>
+        
+        <TextBlock x:Name="TextBlock_titulo_pseudo" Margin="10,744,0,0" Text="CONFIGURACIÓN DE PSEUDO OSCILOSCOPIO" FontWeight="Bold" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Grid.ColumnSpan="2"/>
+
+        <TextBlock x:Name="TextBlock_MilisegundosOnda" Margin="10,784,0,0" Text="Milisegundos mostrados:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211"/>
+        <TextBox x:Name="TextBox_MilisegundosOnda" ToolTip.Tip="Longitud de la onda mostrada en milisegundos. &#x0a;Formato (p.e.): 2000" FontFamily="Courier New"
+         Margin="10,777,0,0" VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left" Width="364"/>
+
+        <TextBlock x:Name="TextBlock_MilisegundosBuffer" Margin="0,784,0,0" Text="Milisegundos actualizacion:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="211" Grid.Column="2"/>
+        <TextBox x:Name="TextBox_MilisegundosBuffer" ToolTip.Tip="Numero de milisegundos almacenados en el buffer. Cada cuantos milisegundos se mide y por lo tanto se actualiza la onda (pantalla).  &#x0a;No es aconsejable que sea menor de 100 para mayor agilidad.&#x0a;Formato (p.e.): 1000" FontFamily="Courier New"
+            Margin="10,777,0,0" VerticalAlignment="Top" Height="20" Grid.Column="3" HorizontalAlignment="Left" Width="364"/>
+
+
+
+
+
+
+
+        <Button x:Name="Button_Aceptar" Grid.Column="4" Content="Aceptar" HorizontalAlignment="Right" Margin="10,72,15,0" VerticalAlignment="Top" Height="36" Width="90" Click="Aceptar_Click"/>
+        <Button x:Name="Button_Cancelar" Grid.Column="4" Content="Cancelar" HorizontalAlignment="Right" Margin="10,134,15,0" VerticalAlignment="Top" Height="36" Width="90" Click="Cancelar_Click"/>
+    </Grid>
+
+
+</Window>

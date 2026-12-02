@@ -1,0 +1,106 @@
+﻿<UserControl  xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:Name="MainWindow1" x:Class="Captura_Eventos_AD7606.VentanaCapturar"
+        xmlns:local="clr-namespace:Captura_Eventos_AD7606"
+        mc:Ignorable="d"
+        Loaded="Window_Loaded"
+        Unloaded="Window_Unloaded"
+		>
+
+    <Border BorderBrush="Gray" 
+            BorderThickness="2"
+            CornerRadius="5"
+            Padding="10">
+
+        <Grid Margin="0,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="455*"/>
+                <RowDefinition Height="67"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="171.404"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!--CONTROL PARA ACCIONES EN LOS TESTS. UNA VEZ FINALIZADOS LOS TEST SE ESCONDE-->
+            <TextBox x:Name="TextBox_TEST" HorizontalAlignment="Left" Margin="260,20,0,0" Width="40" Grid.Column="1" Height="20" VerticalAlignment="Top" IsVisible="False"/>
+
+
+            <!--FIN DEL CONTROL PARA ACCIONES EN LOS TESTS-->
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Height="40"  Margin="10,25,0,0" Grid.Row="0" Grid.ColumnSpan="2">
+                <Button x:Name="BtnAbrirConfiguracion"  HorizontalAlignment="Left" VerticalAlignment="Center" Width="120" Height="40" Margin="0, 0, 20,0" Click="BtnAbrirConfiguracion_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/Images/configuracion.png" Width="30" Height="30" Margin="0,0,5,0"/>
+                        <TextBlock VerticalAlignment="Center" >Configuración</TextBlock>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BtnTEST" IsVisible="False" Content="TEST" HorizontalAlignment="Left" VerticalAlignment="Center" Width="120" Height="40" Margin="0, 0, 20,0" Click="BtnTEST_Click" />
+
+
+                <Button x:Name="BtnIniciar"  HorizontalAlignment="Left" VerticalAlignment="Center" Width="120" Height="40" Margin="0, 0, 20, 0" Click="BtnIniciar_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/Images/play.png" Width="30" Height="30" Margin="0,0,5,0"/>
+                        <TextBlock VerticalAlignment="Center">Iniciar</TextBlock>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <Button x:Name="BtnSalir" VerticalAlignment="Top" Height="40" Click="BtnSalir_Click" Grid.Column="1" Margin="0,29,10,0" HorizontalAlignment="Right" Width="102">
+                <StackPanel Orientation="Horizontal">
+                    <Image Name="BtnSalir_Imagen" Source="/Assets/Images/cancel.png" Width="30" Height="30" Margin="0,0,5,0"/>
+                    <TextBlock Name="BtnSalir_Texto" Text="Finalizar" VerticalAlignment="Center"  HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Height="40"  Margin="10,80,0,0" Grid.Row="0" Grid.ColumnSpan="2">
+
+                <TextBlock x:Name="TextBlock_NombreParaArchivos" Text="Nombre para capturas: " HorizontalAlignment="Left" Margin="0,0,10,0" Height="20" VerticalAlignment="Center" TextWrapping="Wrap"  />
+                <TextBox x:Name="TextBox_NombreParaArchivos" HorizontalAlignment="Left" VerticalAlignment="Center" Width="269" Height="20" Margin="0, 0, 10,0" TextWrapping="Wrap" />
+                
+                <Button x:Name="BtnCapturarEventos" HorizontalAlignment="Left" VerticalAlignment="Top" Width="150" Height="40" Margin="0, 0, 20,0" Click="BtnCapturarEventos_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Name="BtnCapturarEventos_Imagen" Source="/Assets/Images/grabar_eventos.png" Width="25" Height="25" Margin="0,0,5,0"/>
+                        <TextBlock Name="BtnCapturarEventos_Texto" Text="Captura Eventos" VerticalAlignment="Center"  HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BtnEvento" HorizontalAlignment="Left" VerticalAlignment="Top" Width="85" Height="40" Margin="0, 0, 20, 0" Grid.Column="1" Click="BtnEvento_Click">
+                    <StackPanel Orientation="Horizontal" >
+                        <Image Name="BtnEvento_Imagen" Source="/Assets/Images/forzar_evento.png" Width="22" Height="22" Margin="0,0,5,0"/>
+                        <TextBlock Name="BtnEvento_Texto" Text="Forzar" VerticalAlignment="Center"  HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BtnCapturarContinuo" HorizontalAlignment="Left" VerticalAlignment="Center" Width="150" Height="40" Margin="20, 0, 20, 0" Click="BtnCapturarContinuo_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Name="BtnCapturarContinuo_Imagen" Source="/Assets/Images/grabar_continua.png" Width="30" Height="30" Margin="5,0,5,0"/>
+                        <TextBlock Name="BtnCapturarContinuo_Texto" Text="Captura Continua" VerticalAlignment="Center"  HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+
+
+            <TextBlock x:Name="TextBlock_Consola" Text="Consola:" HorizontalAlignment="Left"  VerticalAlignment="Top"  Margin="10,135,0,0" TextWrapping="Wrap" Width="51" Grid.Column="0" Height="20" Grid.Row="0"/>
+            <TextBox x:Name="Consola" BorderBrush="Gray" Grid.ColumnSpan="2" Margin="75,135,65,19" Grid.Row="0" TextWrapping="Wrap" Text="" AcceptsTab="True" AcceptsReturn="True" FontFamily="Courier New" FontSize="12" ScrollViewer.VerticalScrollBarVisibility="Auto" IsUndoEnabled="False" IsReadOnly="True"/>
+			<Button x:Name="BtnLimpiarConsola" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Width="45" Height="45" Margin="0, 135, 10, 0" Click="BtnLimpiarConsola_Click">
+				<StackPanel Orientation="Horizontal">
+					<Image Name="BtnLimpiarConsola_Imagen" Source="/Assets/Images/limpiar.png" Width="25" Height="25" Margin="0,0,0,0"/>
+				</StackPanel>
+			</Button>
+			
+			
+			
+            <TextBlock x:Name="TextBlock_Estado" Text="Estado: " HorizontalAlignment="Left" Margin="10,0,0,23" TextWrapping="Wrap" Grid.Column="0" Height="20" VerticalAlignment="Bottom" Grid.Row="1"/>
+            <TextBox x:Name="TextBox_Estado" Background="LightGreen" HorizontalAlignment="Left" Margin="75,0,0,23" TextWrapping="Wrap" Width="400" Height="20" VerticalAlignment="Bottom" Grid.Row="1" Grid.ColumnSpan="2" IsReadOnly="True" IsUndoEnabled="False"/>
+
+
+            <Button x:Name="BtnVerUltimo" Content="Ver Último Evento" Margin="0,0,150,15" Grid.Column="1" Grid.Row="1" Click="BtnVerUltimo_Click" HorizontalAlignment="Right" Width="120" Height="40" VerticalAlignment="Bottom"/>
+            <Button x:Name="BtnAbrirEventos" Content="Abrir Eventos" Margin="0,0,10,15" Grid.Column="1" Grid.Row="1" Click="BtnAbrirEventos_Click" Height="40" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="120"/>
+
+        </Grid>
+    </Border>
+</UserControl>

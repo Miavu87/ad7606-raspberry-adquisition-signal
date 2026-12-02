@@ -1,0 +1,100 @@
+[DEBUG] - 26-02-25 13:36:06 - Se inicia la aplicación
+[DEBUG] - 26-02-25 13:36:06 - Se inicia el módulo de configuración
+[INFO] - 26-02-25 13:36:06 - PARÁMETROS GENERALES DE LA APLICACIÓN
+[INFO] - 26-02-25 13:36:06 - 		Canales activados = [1, 2, 3, 4, 6]
+[INFO] - 26-02-25 13:36:06 - 		Canales diferenciales = [[1, 2], [3, 4]]
+[INFO] - 26-02-25 13:36:06 - 		Canales de intensidad = [1, 2, 3, 4, 6]
+[INFO] - 26-02-25 13:36:06 - 		Offset de los canales = [0.0, 0.0, 0.0, 0.0, 0.0, 2.53, 0.0, 0.0]
+[INFO] - 26-02-25 13:36:06 - 		Umbrales de eventos configurados = [2.0, 0.0, 2.0, 0.0, 60.0, 2.0, 1111.0, 1111.0]
+[INFO] - 26-02-25 13:36:06 - 		Umbrales para considerar variación en los canales = [0.2, 0.2, 0.2, 0.2, 20.0, 0.2, 1111.0, 1111.0]
+[INFO] - 26-02-25 13:36:06 - 		Segundos capturados antes del evento = 5.0
+[INFO] - 26-02-25 13:36:06 - 		Segundos capturados despues del evento = 10.0
+[INFO] - 26-02-25 13:36:06 - 		Oversampling = 64
+[INFO] - 26-02-25 13:36:06 - 		Segundos a meter en el buffer = 0.8
+[INFO] - 26-02-25 13:36:06 - 		Configurada relación de transformación (V = k * I) = [8.8909625, 8.8909625, 9.487978, 9.487978, 0, 0.1, 0, 0]
+[INFO] - 26-02-25 13:36:06 - 		Configurada relación de transformación de tensión (Vreal = k * Vmedida) = [11.2127, 11.2127, 11.2127, 11.2127, 11.2127, 1.0, 12.10526, 12.10526]
+[INFO] - 26-02-25 13:36:06 - 		URI del dispositivo de medida = ip:rpijmcc.local
+[DEBUG] - 26-02-25 13:36:06 - Se inicia el elemento ad7606
+[DEBUG] - 26-02-25 13:36:07 - Se inicia la calibración
+[INFO] - 26-02-25 13:36:14 - PARÁMETROS GENERALES DE CONFIGURACIÓN DE TRANSMISIÓN Y MEDIDAS
+[INFO] - 26-02-25 13:36:14 - 		Tamaño del buffer calculado para los segundos de muestra configurados = 2433
+[DEBUG] - 26-02-25 13:36:14 - Se acaba con la calibración
+[DEBUG] - 26-02-25 13:36:14 - Se muestra el menú principal
+[DEBUG] - 26-02-25 13:36:22 - Se inicia el modulo iniciar_captura
+[INFO] - 26-02-25 13:36:34 - Se guardará la captura de estados en el archivo: capturas/ESTADOS_CANALES-500mA_26_02_2025_13_36_34.txt
+[DEBUG] - 26-02-25 13:36:34 - Se intenta crear el archivo de estados
+[INFO] - 26-02-25 13:36:34 - Se ha creado el archivo de estados de los canales
+[DEBUG] - 26-02-25 13:36:34 - Se inicia el modulo leer_datos_ad7606
+[INFO] - 26-02-25 13:36:36 - Detectado cambio en el estado de los canales: 26/02/2025-13:36:36        CH(1-2)= 0,02 CH(3-4)= -0,02     CH6= -0,04
+[INFO] - 26-02-25 13:36:38 - Detectado cambio en el estado de los canales: 26/02/2025-13:36:38        CH(1-2)= 0,46 CH(3-4)= -0,43      CH6= 0,36
+[DEBUG] - 26-02-25 13:36:59 - 		Se inicia el modulo Exportar_Evento_NPZ
+[INFO] - 26-02-25 13:36:59 - 		Se guardará el EVENTO en el archivo: capturas/EVENTO-500mA_26_02_2025_13_36_49.npz
+[DEBUG] - 26-02-25 13:36:59 - 		Se intenta guardar el archivo del evento
+[INFO] - 26-02-25 13:36:59 - 		Archivo de eventos creado: capturas/EVENTO-500mA_26_02_2025_13_36_49.npz
+[INFO] - 26-02-25 13:36:59 - 		Archivo de información del evento creado: capturas/EVENTO-500mA_26_02_2025_13_36_49.info
+[DEBUG] - 26-02-25 13:37:02 - Se muestra el menú principal
+[DEBUG] - 26-02-25 13:37:02 - Se inicia el modulo iniciar_captura
+[INFO] - 26-02-25 13:37:07 - Se guardará la captura de estados en el archivo: capturas/ESTADOS_CANALES-300mA_26_02_2025_13_37_07.txt
+[DEBUG] - 26-02-25 13:37:07 - Se intenta crear el archivo de estados
+[INFO] - 26-02-25 13:37:07 - Se ha creado el archivo de estados de los canales
+[DEBUG] - 26-02-25 13:37:07 - Se inicia el modulo leer_datos_ad7606
+[INFO] - 26-02-25 13:37:09 - Detectado cambio en el estado de los canales: 26/02/2025-13:37:09        CH(1-2)= 0,49 CH(3-4)= -0,46      CH6= 0,42
+[INFO] - 26-02-25 13:37:15 - Detectado cambio en el estado de los canales: 26/02/2025-13:37:15        CH(1-2)= 0,30 CH(3-4)= -0,28      CH6= 0,21
+[DEBUG] - 26-02-25 13:37:29 - 		Se inicia el modulo Exportar_Evento_NPZ
+[INFO] - 26-02-25 13:37:29 - 		Se guardará el EVENTO en el archivo: capturas/EVENTO-300mA_26_02_2025_13_37_19.npz
+[DEBUG] - 26-02-25 13:37:29 - 		Se intenta guardar el archivo del evento
+[INFO] - 26-02-25 13:37:29 - 		Archivo de eventos creado: capturas/EVENTO-300mA_26_02_2025_13_37_19.npz
+[INFO] - 26-02-25 13:37:29 - 		Archivo de información del evento creado: capturas/EVENTO-300mA_26_02_2025_13_37_19.info
+[DEBUG] - 26-02-25 13:37:48 - Se muestra el menú principal
+[DEBUG] - 26-02-25 13:37:50 - Se inicia el modulo iniciar_captura
+[INFO] - 26-02-25 13:37:52 - Se guardará la captura de estados en el archivo: capturas/ESTADOS_CANALES-200mA_26_02_2025_13_37_52.txt
+[DEBUG] - 26-02-25 13:37:52 - Se intenta crear el archivo de estados
+[INFO] - 26-02-25 13:37:52 - Se ha creado el archivo de estados de los canales
+[DEBUG] - 26-02-25 13:37:52 - Se inicia el modulo leer_datos_ad7606
+[INFO] - 26-02-25 13:37:54 - Detectado cambio en el estado de los canales: 26/02/2025-13:37:54        CH(1-2)= 0,30 CH(3-4)= -0,28      CH6= 0,19
+[DEBUG] - 26-02-25 13:38:15 - 		Se inicia el modulo Exportar_Evento_NPZ
+[INFO] - 26-02-25 13:38:15 - 		Se guardará el EVENTO en el archivo: capturas/EVENTO-200mA_26_02_2025_13_38_05.npz
+[DEBUG] - 26-02-25 13:38:15 - 		Se intenta guardar el archivo del evento
+[INFO] - 26-02-25 13:38:15 - 		Archivo de eventos creado: capturas/EVENTO-200mA_26_02_2025_13_38_05.npz
+[INFO] - 26-02-25 13:38:15 - 		Archivo de información del evento creado: capturas/EVENTO-200mA_26_02_2025_13_38_05.info
+[DEBUG] - 26-02-25 13:38:17 - Se muestra el menú principal
+[DEBUG] - 26-02-25 13:38:18 - Se inicia el modulo iniciar_captura
+[INFO] - 26-02-25 13:38:22 - Se guardará la captura de estados en el archivo: capturas/ESTADOS_CANALES-0A_26_02_2025_13_38_22.txt
+[DEBUG] - 26-02-25 13:38:22 - Se intenta crear el archivo de estados
+[INFO] - 26-02-25 13:38:22 - Se ha creado el archivo de estados de los canales
+[DEBUG] - 26-02-25 13:38:22 - Se inicia el modulo leer_datos_ad7606
+[INFO] - 26-02-25 13:38:24 - Detectado cambio en el estado de los canales: 26/02/2025-13:38:24        CH(1-2)= 0,21 CH(3-4)= -0,19      CH6= 0,15
+[INFO] - 26-02-25 13:38:26 - Detectado cambio en el estado de los canales: 26/02/2025-13:38:26       CH(1-2)= -0,00  CH(3-4)= 0,00     CH6= -0,06
+[DEBUG] - 26-02-25 13:38:39 - 		Se inicia el modulo Exportar_Evento_NPZ
+[INFO] - 26-02-25 13:38:39 - 		Se guardará el EVENTO en el archivo: capturas/EVENTO-0A_26_02_2025_13_38_29.npz
+[DEBUG] - 26-02-25 13:38:39 - 		Se intenta guardar el archivo del evento
+[INFO] - 26-02-25 13:38:39 - 		Archivo de eventos creado: capturas/EVENTO-0A_26_02_2025_13_38_29.npz
+[INFO] - 26-02-25 13:38:39 - 		Archivo de información del evento creado: capturas/EVENTO-0A_26_02_2025_13_38_29.info
+[DEBUG] - 26-02-25 13:38:47 - Se muestra el menú principal
+[DEBUG] - 26-02-25 13:38:50 - Se inicia el modulo iniciar_captura
+[INFO] - 26-02-25 13:39:00 - Se guardará la captura de estados en el archivo: capturas/ESTADOS_CANALES--200mA_26_02_2025_13_39_00.txt
+[DEBUG] - 26-02-25 13:39:00 - Se intenta crear el archivo de estados
+[INFO] - 26-02-25 13:39:00 - Se ha creado el archivo de estados de los canales
+[DEBUG] - 26-02-25 13:39:00 - Se inicia el modulo leer_datos_ad7606
+[INFO] - 26-02-25 13:39:02 - Detectado cambio en el estado de los canales: 26/02/2025-13:39:02       CH(1-2)= -0,00  CH(3-4)= 0,00     CH6= -0,04
+[INFO] - 26-02-25 13:39:04 - Detectado cambio en el estado de los canales: 26/02/2025-13:39:04       CH(1-2)= -0,21  CH(3-4)= 0,19     CH6= -0,28
+[DEBUG] - 26-02-25 13:39:24 - 		Se inicia el modulo Exportar_Evento_NPZ
+[INFO] - 26-02-25 13:39:24 - 		Se guardará el EVENTO en el archivo: capturas/EVENTO--200mA_26_02_2025_13_39_14.npz
+[DEBUG] - 26-02-25 13:39:24 - 		Se intenta guardar el archivo del evento
+[INFO] - 26-02-25 13:39:24 - 		Archivo de eventos creado: capturas/EVENTO--200mA_26_02_2025_13_39_14.npz
+[INFO] - 26-02-25 13:39:24 - 		Archivo de información del evento creado: capturas/EVENTO--200mA_26_02_2025_13_39_14.info
+[DEBUG] - 26-02-25 13:39:27 - Se muestra el menú principal
+[DEBUG] - 26-02-25 13:39:27 - Se inicia el modulo iniciar_captura
+[INFO] - 26-02-25 13:39:31 - Se guardará la captura de estados en el archivo: capturas/ESTADOS_CANALES--500mA_26_02_2025_13_39_31.txt
+[DEBUG] - 26-02-25 13:39:31 - Se intenta crear el archivo de estados
+[INFO] - 26-02-25 13:39:31 - Se ha creado el archivo de estados de los canales
+[DEBUG] - 26-02-25 13:39:31 - Se inicia el modulo leer_datos_ad7606
+[INFO] - 26-02-25 13:39:33 - Detectado cambio en el estado de los canales: 26/02/2025-13:39:33       CH(1-2)= -0,21  CH(3-4)= 0,19     CH6= -0,22
+[INFO] - 26-02-25 13:39:39 - Detectado cambio en el estado de los canales: 26/02/2025-13:39:39       CH(1-2)= -0,42  CH(3-4)= 0,39     CH6= -0,47
+[DEBUG] - 26-02-25 13:40:05 - 		Se inicia el modulo Exportar_Evento_NPZ
+[INFO] - 26-02-25 13:40:05 - 		Se guardará el EVENTO en el archivo: capturas/EVENTO--500mA_26_02_2025_13_39_55.npz
+[DEBUG] - 26-02-25 13:40:05 - 		Se intenta guardar el archivo del evento
+[INFO] - 26-02-25 13:40:05 - 		Archivo de eventos creado: capturas/EVENTO--500mA_26_02_2025_13_39_55.npz
+[INFO] - 26-02-25 13:40:05 - 		Archivo de información del evento creado: capturas/EVENTO--500mA_26_02_2025_13_39_55.info
+[DEBUG] - 26-02-25 13:40:12 - Se muestra el menú principal
+[INFO] - 26-02-25 13:40:13 - Se ha pulsado la X, se abandona la aplicación

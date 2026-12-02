@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+
+# C#
+bin/
+obj/
+.vs/
+
+# KiCad
+*-backups/
+*.bak
+*.kicad_prl
+fp-info-cache
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,30 @@
+EVENTO
+08/11/2026 19:01:43
+CONFIGURACION
+{
+    "ruta_capturas": "capturas/",
+    "uri": "local:",
+    "TipoPlaca": "Versión 5",
+    "TipoMedida": "Eventos",
+    "ComprimirCapturas": "False",
+    "SegundosBuffer": "0.5",
+    "Canales": "[1, 2, 3, 4, 5, 6, 7]",
+    "CanalesDiferenciales": "[]",
+    "CanalesIntensidad": "[]",
+    "OffsetCanales": "[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+    "Oversampling": "32",
+    "transformacionTensionIntensidad": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+    "transformacionTensionReal": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 69.81053, 135.73345]",
+    "CalcularRMS": "[False, False, False, False, False, False, True, True]",
+    "ValoresConsiderarVariacion": "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 10.0, 10.0]",
+    "UmbralesEventos": "[2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 500.0, 500.0]",
+    "TiempoCapturaEventos": "1000000",
+    "TiempoCapturaPostEventos": "5000000",
+    "GrabarEstadoCanales": "True",
+    "GrabarVariaciones": "True",
+    "MilisegundosEntreMedidas": "500",
+    "MilisegundosOnda": "2000",
+    "MilisegundosBuffer": "1000",
+    "nanos_evento": "1.7941609038098045e+18",
+    "Fecha_evento": "08/11/2026 19:01:43"
+}

@@ -1,0 +1,59 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Captura_Eventos_AD7606.App">
+	<Application.Styles>
+		<FluentTheme />
+
+		<Style Selector="TextBlock">
+			<Setter Property="FontSize" Value="11" />
+		</Style>
+
+		<Style Selector="TextBox">
+			<Setter Property="FontSize" Value="11" />
+		</Style>
+
+		<Style Selector="Button">
+			<Setter Property="FontSize" Value="11" />
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+			<Setter Property="Background" Value="#FFDDDDDD"/>
+			<Setter Property="BorderBrush" Value="#FF707070"/>
+			<Setter Property="BorderThickness" Value="1"/>
+		</Style>
+
+		<Style Selector="Button:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#FFBBBBBB"/>
+			<Setter Property="BorderBrush" Value="#FF707070"/>
+		</Style>
+
+		<Style Selector="CheckBox">
+			<Setter Property="FontSize" Value="11" />
+		</Style>
+
+		<Style Selector="ToolTip">
+			<Setter Property="MaxWidth" Value="600"/>
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="{TemplateBinding CornerRadius}"
+							Padding="{TemplateBinding Padding}"
+							MaxWidth="600">
+						<ContentPresenter Content="{TemplateBinding Content}"
+										  ContentTemplate="{TemplateBinding ContentTemplate}"
+										  MaxWidth="600"/>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+		
+	</Application.Styles>
+
+	<!--<Application.Resources>
+		--><!--<FontFamily x:Key="NunitoFont">avares://Captura_Eventos_AD7606/Assets/Fonts#Nunito</FontFamily>--><!--
+		<Icon x:Key="icon_logout">avares://Captura_Eventos_AD7606/Assets/Fonts#Nunito</Icon>
+	</Application.Resources>-->
+	
+	
+</Application>

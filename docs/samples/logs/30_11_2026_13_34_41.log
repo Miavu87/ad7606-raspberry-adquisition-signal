@@ -1,0 +1,21 @@
+30-11-2026 13:34:44 | INFO     | (*) Encontrados dispositivos: ip:rpijmcc.local
+30-11-2026 13:35:31 | DEBUG    | Seleccionada Ventana de capturar
+30-11-2026 13:35:32 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de capturar
+30-11-2026 13:36:26 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:36:27 | DEBUG    | Se empieza a calibrar el dispositivo
+30-11-2026 13:36:42 | DEBUG    | Se solicita iniciar la captura
+30-11-2026 13:36:42 | INFO     | Se guardará la captura de estados en el archivo: /home/jmcarrera/Programacion/C#/23C_Captura_Eventos_AD7606_Avalonia/bin/Release/net8.0/capturas/ESTADOS_CANALES-PRUEBA_30_11_2026_13_36_42.txt
+30-11-2026 13:36:42 | DEBUG    | Se inicia el proceso de captura en segundo plano
+30-11-2026 13:36:44 | INFO     | Detectado cambio en el estado de los canales:       CH1= 0,10 V.      CH2= 0,10 V.      CH3= 0,10 V.      CH4= 0,10 V.      CH5= 0,10 V.      CH6= 0,10 V.      CH7= 1,10 V.
+30-11-2026 13:36:52 | INFO     | +++++ FORZADO EVENTO.
+30-11-2026 13:36:57 | DEBUG    | 		Se inicia el modulo Exportar_Evento_NPZ
+30-11-2026 13:36:57 | INFO     | 		Se guardará el EVENTO en el archivo: /home/jmcarrera/Programacion/C#/23C_Captura_Eventos_AD7606_Avalonia/bin/Release/net8.0/capturas/EVENTO-PRUEBA_30_11_2026_13_36_57.npz
+30-11-2026 13:37:43 | DEBUG    | Se para el proceso de captura en segundo plano
+30-11-2026 13:37:49 | DEBUG    | Se sale de capturar eventos
+30-11-2026 13:37:53 | DEBUG    | Seleccionado PseudoOsciloscopio
+30-11-2026 13:37:54 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de PseudoOsciloscopio
+30-11-2026 13:38:01 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:38:01 | DEBUG    | Se empieza a calibrar el dispositivo
+30-11-2026 13:38:11 | DEBUG    | Se empiezan a capturar datos
+30-11-2026 13:38:58 | DEBUG    | Se para el proceso de captura en segundo plano (PseudoOsciloscopio)
+30-11-2026 13:39:32 | DEBUG    | Se ha pulsado salir de la aplicación

@@ -1,0 +1,97 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    x:Class="Captura_Eventos_AD7606.WindowAyudaConfiguracion"
+    Title="Ayuda en la configuración" Height="500" Width="800" Loaded="Window_Loaded" HorizontalAlignment="Left" VerticalAlignment="Top" MinWidth="800" MinHeight="500" MaxWidth="800" MaxHeight="500"
+	WindowStartupLocation="CenterScreen"
+    Icon="/Assets/Images/icon_app.png" >
+
+
+        <Grid Margin="0,0,0,0">
+
+
+
+        <TextBlock x:Name="TextBlock_titulo_aplicacion" Margin="10,20,0,0" Text="AYUDA EN LA CONFIGURACIÓN DE LA TRANSFORMACIÓN DE LA TENSIÓN MEDIDA A LA REAL" FontWeight="Bold" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Grid.ColumnSpan="2"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="20" Margin="10,55,20,0">
+            <TextBlock x:Name="TextBlock_placa" Text="MODELO DE PLACA:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="140" Margin="0, 7, 0, 0" />
+            <ComboBox x:Name="TextBox_placa" IsEditable="True" ToolTip.Tip="Tipo de placa" FontFamily="Courier New"
+                            Margin="10,0,0,0" VerticalAlignment="Top" Height="20" Grid.Column="1" HorizontalAlignment="Left" Width="200" SelectionChanged="OnPlacaChanged"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="40" Margin="10,100,20,0">
+            <TextBlock x:Name="TextBlock_CH1" Text="CH1 (Posición conmutador):" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left"/>
+            <TextBlock Text="ALTO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="25,0,0,0" Width="30"/>
+            <RadioButton x:Name="RB_CH1_Alto" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="True" Checked="Alto_Bajo_Changed" Unchecked="Alto_Bajo_Changed"/>
+            <RadioButton x:Name="RB_CH1_Bajo" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="BAJO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="5,0,0,0" Width="30"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="40" Margin="10,140,20,0">
+            <TextBlock x:Name="TextBlock_CH2" Text="CH2 (Posición conmutador):" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left"/>
+            <TextBlock Text="ALTO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="25,0,0,0" Width="30"/>
+            <RadioButton x:Name="RB_CH2_Alto" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="True" Checked="Alto_Bajo_Changed" Unchecked="Alto_Bajo_Changed"/>
+            <RadioButton x:Name="RB_CH2_Bajo" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="BAJO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="5,0,0,0" Width="30"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="40" Margin="10,180,20,0">
+            <TextBlock x:Name="TextBlock_CH3" Text="CH3 (Posición conmutador):" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left"/>
+            <TextBlock Text="ALTO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="25,0,0,0" Width="30"/>
+            <RadioButton x:Name="RB_CH3_Alto" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="True" Checked="Alto_Bajo_Changed" Unchecked="Alto_Bajo_Changed"/>
+            <RadioButton x:Name="RB_CH3_Bajo" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="BAJO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="5,0,0,0" Width="30"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="40" Margin="10,220,20,0">
+            <TextBlock x:Name="TextBlock_CH4" Text="CH4 (Posición conmutador):" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left"/>
+            <TextBlock Text="ALTO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="25,0,0,0" Width="30"/>
+            <RadioButton x:Name="RB_CH4_Alto" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="True" Checked="Alto_Bajo_Changed" Unchecked="Alto_Bajo_Changed"/>
+            <RadioButton x:Name="RB_CH4_Bajo" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="BAJO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="5,0,0,0" Width="30"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="40" Margin="10,260,20,0">
+            <TextBlock x:Name="TextBlock_CH5" Text="CH5 (Posición conmutador):" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left"/>
+            <TextBlock Text="ALTO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="25,0,0,0" Width="30"/>
+            <RadioButton x:Name="RB_CH5_Alto" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="True" Checked="Alto_Bajo_Changed" Unchecked="Alto_Bajo_Changed"/>
+            <RadioButton x:Name="RB_CH5_Bajo" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="BAJO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="5,0,0,0" Width="30"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="40" Margin="10,300,20,0">
+            <TextBlock x:Name="TextBlock_CH6" Text="CH6 (Posición conmutador):" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left"/>
+            <TextBlock Text="ALTO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="25,0,0,0" Width="30"/>
+            <RadioButton x:Name="RB_CH6_Alto" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="True" Checked="Alto_Bajo_Changed" Unchecked="Alto_Bajo_Changed"/>
+            <RadioButton x:Name="RB_CH6_Bajo" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="BAJO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="5,0,0,0" Width="30"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="40" Margin="10,340,20,0">
+            <TextBlock x:Name="TextBlock_CH7" Text="CH7 (Posición conmutador):" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left"/>
+            <TextBlock Text="ALTO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="25,0,0,0" Width="30"/>
+            <RadioButton x:Name="RB_CH7_Alto" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="True" Checked="Alto_Bajo_Changed" Unchecked="Alto_Bajo_Changed"/>
+            <RadioButton x:Name="RB_CH7_Bajo" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="BAJO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="5,0,0,0" Width="30"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"  Height="40" Margin="10,380,20,0">
+            <TextBlock x:Name="TextBlock_CH8" Text="CH8 (Posición conmutador):" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left"/>
+            <TextBlock Text="ALTO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="25,0,0,0" Width="30"/>
+            <RadioButton x:Name="RB_CH8_Alto" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="True" Checked="Alto_Bajo_Changed" Unchecked="Alto_Bajo_Changed"/>
+            <RadioButton x:Name="RB_CH8_Bajo" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="BAJO" VerticalAlignment="Center" Height="20" HorizontalAlignment="Left" Margin="5,0,0,0" Width="30"/>
+        </StackPanel>
+
+
+        <TextBlock x:Name="TextBlock_Propuesta" Margin="10,440, 0,0" Text="Propuesta:" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="60"/>
+        <TextBox x:Name="TextBox_Propuesta" ToolTip.Tip="Texto propuesto. se propone copiar y trasladar a la configuración" FontFamily="Courier New"
+                Margin="80,435,0,0" VerticalAlignment="Top" Height="20" HorizontalAlignment="Left" Width="690"/>
+
+
+
+        <Button x:Name="Button_Aceptar" Grid.Column="4" Content="Aceptar" HorizontalAlignment="Right" Margin="10,72,15,0" VerticalAlignment="Top" Height="36" Width="90" Click="Aceptar_Click"/>
+    </Grid>
+</Window>

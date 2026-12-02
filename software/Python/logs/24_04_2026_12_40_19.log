@@ -1,0 +1,41 @@
+[DEBUG] - 24-04-26 12:40:19 - Se inicia la aplicación
+[DEBUG] - 24-04-26 12:40:19 - Se inicia el módulo de configuración
+[INFO] - 24-04-26 12:40:19 - PARÁMETROS DE MEDIDA CONFIGURADOS
+[INFO] - 24-04-26 12:40:19 - 		Tipo de medidas = Eventos
+[INFO] - 24-04-26 12:40:19 - 		URI del dispositivo de medida = ip:rpijmcc.local
+[INFO] - 24-04-26 12:40:19 - 		Tipo de placa = Versión 106
+[INFO] - 24-04-26 12:40:19 - 		Segundos a meter en el buffer = 0.5
+[INFO] - 24-04-26 12:40:19 - 		Canales activados = [1, 7, 8]
+[INFO] - 24-04-26 12:40:19 - 		Canales diferenciales = []
+[INFO] - 24-04-26 12:40:19 - 		Canales de intensidad = []
+[INFO] - 24-04-26 12:40:19 - 		Offset de los canales = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[INFO] - 24-04-26 12:40:19 - 		Oversampling = 32
+[INFO] - 24-04-26 12:40:19 - 		Configurada relación de transformación (V = k * I) = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+[INFO] - 24-04-26 12:40:19 - 		Configurada relación de transformación de tensión (Vreal = k * Vmedida) = [435.211101, 1.0, 1.0, 1.0, 1.0, 15.027354, 15.027354, 15.027354]
+[INFO] - 24-04-26 12:40:19 - 		Calcular RMS de los canales = [True, True, True, True, True, True, True, True]
+[INFO] - 24-04-26 12:40:19 - 		Umbrales para considerar variación en los canales = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+[INFO] - 24-04-26 12:40:19 - 		Tensión central de entrada al AD7606 (por tipo de placa) = 2.5
+[INFO] - 24-04-26 12:40:19 - 		Umbrales de eventos configurados = [16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 15.0]
+[INFO] - 24-04-26 12:40:19 - 		Segundos capturados antes del evento = 1.0
+[INFO] - 24-04-26 12:40:19 - 		Segundos capturados despues del evento = 5.0
+[INFO] - 24-04-26 12:40:19 - 		Grabar estado de los canales = True
+[DEBUG] - 24-04-26 12:40:19 - Se inicia el elemento ad7606
+[DEBUG] - 24-04-26 12:40:19 - Se inicia la calibración
+[INFO] - 24-04-26 12:40:21 - PARÁMETROS GENERALES DE CONFIGURACIÓN DE TRANSMISIÓN Y MEDIDAS
+[INFO] - 24-04-26 12:40:21 - 		Tamaño del buffer calculado para los segundos de muestra configurados = 2449
+[DEBUG] - 24-04-26 12:40:21 - Se acaba con la calibración en el intento 1.
+[DEBUG] - 24-04-26 12:40:21 - Se muestra el menú principal
+[DEBUG] - 24-04-26 12:40:28 - Se inicia el modulo iniciar_captura_eventos
+[INFO] - 24-04-26 12:40:41 - Se guardará la captura de estados en el archivo: capturas/ESTADOS_CANALES-PYTHON3_24_04_2026_12_40_41.txt
+[DEBUG] - 24-04-26 12:40:41 - Se intenta crear el archivo de estados
+[INFO] - 24-04-26 12:40:41 - Se ha creado el archivo de estados de los canales
+[DEBUG] - 24-04-26 12:40:41 - Se inicia el modulo leer_datos_ad7606
+[INFO] - 24-04-26 12:40:43 - Detectado cambio en el estado de los canales: 24/04/2026-12:40:43            CH1= 1,32 V.      CH7= 0,01 V.      CH8= 5,46 V.
+[DEBUG] - 24-04-26 12:40:51 - 		Se inicia el modulo Exportar_Evento_NPZ
+[INFO] - 24-04-26 12:40:51 - 		Se guardará el EVENTO en el archivo: capturas/EVENTO-PYTHON3_24_04_2026_12_40_46.npz
+[DEBUG] - 24-04-26 12:40:51 - 		Se intenta guardar el archivo del evento
+[INFO] - 24-04-26 12:40:51 - 		Archivo de eventos creado: capturas/EVENTO-PYTHON3_24_04_2026_12_40_46.npz
+[INFO] - 24-04-26 12:40:51 - 		Archivo de información del evento creado: capturas/EVENTO-PYTHON3_24_04_2026_12_40_46.info
+[INFO] - 24-04-26 12:40:57 - Se ha pulsado la X, se abandona la aplicación
+[DEBUG] - 24-04-26 12:40:57 - Teclado restaurado para evitar que el escuchador lo pudiera dejar colgado.
+[DEBUG] - 24-04-26 12:40:57 - ===== SALIDA DE LA APLICACIÓN =======.

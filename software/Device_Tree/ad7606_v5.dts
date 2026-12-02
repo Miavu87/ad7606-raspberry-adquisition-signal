@@ -1,0 +1,47 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+/ {
+	compatible = "brcm,bcm2835";
+
+	fragment@0 {
+		target = <&spidev0>;
+		__overlay__ {
+        		status = "disabled";
+        	};
+    	};
+
+
+	fragment@1 {
+		target = <&spi0>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			adc@0 {
+				compatible = "adi,ad7606-8";
+				reg = <0>;
+				status = "okay";
+				spi-max-frequency = <10000000>;
+				spi-cpol;
+				spi-cpha;
+				avcc-supply = <&vdd_5v0_reg>;
+				interrupts = <26 IRQ_TYPE_EDGE_FALLING>;
+				interrupt-parent = <&gpio>;
+				adi,conversion-start-gpios = <&gpio 13 GPIO_ACTIVE_HIGH>;
+				reset-gpios = <&gpio 27 GPIO_ACTIVE_HIGH>;
+				adi,first-data-gpios = <&gpio 22 GPIO_ACTIVE_HIGH>;
+				adi,range-gpios = <&gpio 6 GPIO_ACTIVE_HIGH>;
+				adi,oversampling-ratio-gpios = <&gpio 23 GPIO_ACTIVE_HIGH>,
+								<&gpio 24 GPIO_ACTIVE_HIGH>,
+								<&gpio 25 GPIO_ACTIVE_HIGH>;
+				standby-gpios = <&gpio 16 GPIO_ACTIVE_LOW>;
+				adi,sw-mode;
+			};
+		};
+	};
+};
+
+

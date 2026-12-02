@@ -1,0 +1,23 @@
+30-11-2026 13:22:57 | INFO     | (*) Buscando dispositivos (intento 1 de 1)...
+30-11-2026 13:22:57 | INFO     | (*) Encontrado dispositivo: [192.168.31.49]
+30-11-2026 13:23:03 | DEBUG    | Seleccionada Ventana de capturar
+30-11-2026 13:23:06 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de capturar
+30-11-2026 13:24:12 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:24:19 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de capturar
+30-11-2026 13:24:50 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:24:59 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de capturar
+30-11-2026 13:25:20 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:25:30 | DEBUG    | Se sale de capturar eventos
+30-11-2026 13:25:32 | DEBUG    | Seleccionada Ventana de capturar
+30-11-2026 13:25:33 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de capturar
+30-11-2026 13:26:06 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:26:10 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de capturar
+30-11-2026 13:26:26 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:27:45 | DEBUG    | Se sale de capturar eventos
+30-11-2026 13:27:46 | DEBUG    | Seleccionada Ventana visualización de eventos
+30-11-2026 13:30:35 | DEBUG    | Seleccionado PseudoOsciloscopio
+30-11-2026 13:30:37 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de PseudoOsciloscopio
+30-11-2026 13:30:45 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:30:50 | DEBUG    | Se entra en la ventana de configuracion desde la ventana de PseudoOsciloscopio
+30-11-2026 13:31:45 | DEBUG    | Se empieza a inicializar el dispositivo
+30-11-2026 13:34:36 | DEBUG    | Se ha pulsado salir de la aplicación

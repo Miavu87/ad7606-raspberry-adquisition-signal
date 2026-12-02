@@ -1,0 +1,8 @@
+KERNEL=="iio:device[0-9]*" \
+, SUBSYSTEM=="iio" \
+, DRIVERS=="ad7606" \
+, ACTION=="add" \
+, GROUP="iio" \
+, MODE="0664" \
+, TAG+="uaccess" \
+, PROGRAM="/bin/sh -c 'sudo chgrp -R iio /sys%p; sudo chmod -R g=u /sys%p'"

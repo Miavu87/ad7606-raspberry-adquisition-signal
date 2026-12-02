@@ -1,0 +1,5 @@
+Este repositorio usa varias licencias según el contenido:
+
+- hardware/        → CERN-OHL-S v2   (ver hardware/LICENSE)
+- python/, csharp/ → GPL v3          (ver python/LICENSE y csharp/LICENSE)
+- docs/            → CC BY-SA 4.0    (https://creativecommons.org/licenses/by-sa/4.0/)
