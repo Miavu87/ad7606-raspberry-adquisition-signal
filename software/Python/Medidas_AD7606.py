@@ -63,7 +63,9 @@ v8.- Se añaden varios parametros de configuracion
 v9.-
     - Se añaden más parámetros de configuración y se asimila el script al programa de Windows o Avalonia
     - Se añade la opcion de que el evento pueda ser un trigger. Graba en el postevento hasta que desaparece el evento
-    - Se crea una clase para la configuracion de las medidas    
+    - Se crea una clase para la configuracion de las medidas
+V10.-
+    - Se mejora tamaño de la muestra pre y post evento tanto en eventos normales como forzados. Cometía errores y dependiendo donde cayera el evento podía haber más tiempo de la cuenta    
 """
 
 
@@ -86,7 +88,7 @@ import signal
 import time
 import readchar
 from readchar import key    
-import adi
+import adi                                                    # pip install pylibiio==0.25.0 pyadi-iio==0.0.18
 import numpy as np
 from datetime import datetime, timedelta
 import logging
@@ -98,7 +100,7 @@ from ClaseConfiguracion import ConfiguracionMedidas
 
 
 ############ CONSTANTES ############
-ruta_capturas = "capturas/"                             # Para configurar donde grabar las capturas
+ruta_capturas = "capturas/"                                   # Para configurar donde grabar las capturas
 ruta_configuracion = "conf/"
 TAMANOBUFFER = 8192;                                          # Tamaño del buffer (número de medidas leidas cada vez) para calibrar
 TIEMPO_CALCULO_RMS_MSEG = 100;                                # Tiempo de la señal que se toma para el calculo del RMS. Milisegundos hacia atras
@@ -911,7 +913,20 @@ def Analizar_Medida(Datos):
     if (Estado == "EVENTO-FORZADO"): 
         # Se ha forzado un evento, simplemente recojo los nanoegundos a los que ocurre (final de la cola) y cambio estado
         Configuracion.nanos_evento = Cola_Medidas[0][len(Cola_Medidas[0]) - 1]
-        Estado = "EVENTO"    
+        Estado = "EVENTO"
+        # Puede que tenga en la cola mas datos de los necesarios, por haber datos antiguos (mayor de TiempoCapturaEventos). Limpio los elementos antiguos
+        if (Cola_Medidas[0].size > 0):
+            # Si estoy iniciando un evento borraré los datos antiguos (mayor de TiempoCapturaEventos) tomando como ultimo la ocurrencia del evento
+            UltimoNanosegundo = Configuracion.nanos_evento
+            
+            i = 0
+            while (Cola_Medidas[0][i] < (UltimoNanosegundo - Configuracion.TiempoCapturaEventos * 1000)):
+                i += 1
+            # Salgo con la i indicando el primer elemento que permanece
+            if (i > 0):
+                Cola_Medidas[0] = np.delete(Cola_Medidas[0], np.s_[:i],axis= 0)
+                for canal in Configuracion.Canales:
+                    Cola_Medidas[canal] = np.delete(Cola_Medidas[canal], np.s_[:i],axis= 0)
 
     if (Estado == "EVENTO"): 
         if (Configuracion.TiempoCapturaPostEventos > 0):
@@ -935,9 +950,19 @@ def Analizar_Medida(Datos):
                 Estado = "MIDIENDO"
                 
     if (Estado == "MIDIENDO"):
+        # Compruebo si en los datos recibidos hay umbral. en ese caso se toman los micros
+        if SeSobrepasanUmbrales(Datos):             
+                    Estado = "EVENTO"
+        
         # Puede que tenga en la cola mas datos de los necesarios, por haber datos antiguos (mayor de TiempoCapturaEventos). Limpio los elementos antiguos
         if (Cola_Medidas[0].size > 0):
-            UltimoNanosegundo = Cola_Medidas[0][Cola_Medidas[0].size - 1]
+            if Estado == "EVENTO":
+                # Si estoy iniciando un evento borraré los datos antiguos (mayor de TiempoCapturaEventos) tomando como ultimo la ocurrencia del evento
+                UltimoNanosegundo = Configuracion.nanos_evento
+            else:
+                # Si no estoy en evento borraré los datos antiguos (mayor de TiempoCapturaEventos) 
+                UltimoNanosegundo = Cola_Medidas[0][Cola_Medidas[0].size - 1]
+            
             i = 0
             while (Cola_Medidas[0][i] < (UltimoNanosegundo - Configuracion.TiempoCapturaEventos * 1000)):
                 i += 1
@@ -946,8 +971,7 @@ def Analizar_Medida(Datos):
                 Cola_Medidas[0] = np.delete(Cola_Medidas[0], np.s_[:i],axis= 0)
                 for canal in Configuracion.Canales:
                     Cola_Medidas[canal] = np.delete(Cola_Medidas[canal], np.s_[:i],axis= 0)
-        if SeSobrepasanUmbrales(Datos): 
-            Estado = "EVENTO"
+        
 
 
 

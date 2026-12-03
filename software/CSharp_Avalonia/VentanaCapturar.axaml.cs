@@ -1,7 +1,4 @@
-﻿// Copyright (C) 2026 JMCC
-// SPDX-License-Identifier: GPL-3.0-or-later
-
-#pragma warning disable CA1416
+﻿#pragma warning disable CA1416
 #pragma warning disable IDE0090
 #pragma warning disable IDE0044
 #pragma warning disable IDE0028
@@ -1298,6 +1295,29 @@ namespace Captura_Eventos_AD7606
             {
                 // Se ha forzado un evento, simplemente recojo los nanoegundos a los que ocurre (final de la cola) y cambio estado
                 configuracion.nanos_evento = Cola_Medidas[0][^1];
+
+                // Puede que tenga en la cola mas datos de los necesarios, por haber datos antiguos (mayor de TiempoCapturaEventos). Limpio los elementos antiguos
+                if (Cola_Medidas[0].Count > 0)
+                {
+                    // Solo se hace si ya hay datos en la cola (puede venir de un postevento y por tanto se ha reseteado la cola)
+                    double UltimoNanosegundo = configuracion.nanos_evento;
+                    double NanoSegundosValidos = UltimoNanosegundo - (double)configuracion.TiempoCapturaEventos * 1000;
+
+                    if (Cola_Medidas[0][0] < NanoSegundosValidos)
+                    {
+                        // Hay valores que sobran en las colas
+                        var pos = Cola_Medidas[0].FindIndex(0, x => x >= NanoSegundosValidos);
+                        Cola_Medidas[0].RemoveRange(0, pos - 1);
+                        foreach (int canal in configuracion.Canales)
+                        {
+                            Cola_Medidas[canal].RemoveRange(0, pos - 1);
+                        }
+                        // TEST
+                        // Actualizar_consola(string.Format("Se han borrado Elementos. Timestamp ahora en la cola: {0:n0}", UltimoNanosegundo - Cola_Medidas[0][0]));
+                        // Actualizar_consola(string.Format("Se han borrado Elementos. Elementos ahora en la cola: {0:n0}", Cola_Medidas[0].Count));
+                    }
+                }
+
                 Estado = "EVENTO";
                 Actualizar_consola("+++++ FORZADO EVENTO.", true);
                 Escribir_Log?.Invoke("Info", "+++++ FORZADO EVENTO.");
@@ -1339,11 +1359,26 @@ namespace Captura_Eventos_AD7606
 
             if (Estado == "MIDIENDO")
             {
+                if (Cola_Medidas[0].Count > 0)
+                {
+                    // Solo se hace si ya hay datos en la cola (puede venir de un postevento y por tanto se ha reseteado la cola)
+                    if (SeSobrepasanUmbrales()) Estado = "EVENTO";
+                }
+                double UltimoNanosegundo;
+                if (Estado == "EVENTO")
+                {
+                    // Si estoy iniciando un evento borraré los datos antiguos (mayor de TiempoCapturaEventos) tomando como ultimo la ocurrencia del evento
+                    UltimoNanosegundo = configuracion.nanos_evento;
+                }
+                else
+                {
+                    // Si no estoy en evento borraré los datos antiguos (mayor de TiempoCapturaEventos) 
+                    UltimoNanosegundo = Cola_Medidas[0][^1];
+                }
+
                 // Puede que tenga en la cola mas datos de los necesarios, por haber datos antiguos (mayor de TiempoCapturaEventos). Limpio los elementos antiguos
                 if ((Cola_Medidas[0].Count > 0) && (Cola_Medidas.Count > 0))
                 {
-                    
-                    double UltimoNanosegundo = Cola_Medidas[0][^1];
                     double NanoSegundosValidos = UltimoNanosegundo - (double)configuracion.TiempoCapturaEventos * 1000;
 
                     if (Cola_Medidas[0][0] < NanoSegundosValidos)
@@ -1361,11 +1396,7 @@ namespace Captura_Eventos_AD7606
                     }
                 }
 
-                if (Cola_Medidas[0].Count > 0)
-                {
-                    // Solo se hace si ya hay datos en la cola (puede venir de un postevento y por tanto se ha reseteado la cola)
-                    if (SeSobrepasanUmbrales()) Estado = "EVENTO";
-                }
+                
             }
         }
 
