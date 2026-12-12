@@ -455,6 +455,17 @@ namespace Captura_Eventos_AD7606
             // Resetar variables y controles por producirse quizá una nueva carga de archivo
             Medidas.Clear();
             TextBox_Archivo.Text = "";
+
+            // Elimino los posibles marcados previos de visualizacion de RMS
+            string nombrecheckbox;
+            CheckBox chkbox;
+            for (int i = 1; i <= 8; i++)
+            {
+                nombrecheckbox = "checkBoxRMSCH" + i;
+                chkbox = (CheckBox)this.FindName(nombrecheckbox);
+                chkbox.IsChecked = false;
+            }
+
             Actualizar_estado_checkbox();       // Asi esconde todos de nuevo
         }
 
